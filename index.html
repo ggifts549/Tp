@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Le Monde du Plastique — Site Éducatif</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f5f0e8;
+      --dark: #1a2e1a;
+      --green: #2d6a4f;
+      --mint: #74c69d;
+      --cream: #fefae0;
+      --amber: #e9c46a;
+      --red: #c1392b;
+      --text: #2c3e2d;
+      --muted: #6b7c6d;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--mint);
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: #cde8d4;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--mint); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--dark);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(116,198,157,0.12) 0%, transparent 65%),
+                  radial-gradient(ellipse at 20% 80%, rgba(45,106,79,0.18) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(116,198,157,0.15);
+      border: 1px solid rgba(116,198,157,0.4);
+      color: var(--mint);
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: #fff;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero h1 span { color: var(--mint); }
+    .hero-sub {
+      margin-top: 1.5rem;
+      color: #9dbfa4;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      max-width: 560px;
+      font-weight: 300;
+      line-height: 1.7;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--mint);
+      color: var(--dark);
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(116,198,157,0.35); }
+    .btn-outline {
+      border: 1.5px solid rgba(116,198,157,0.5);
+      color: var(--mint);
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: rgba(116,198,157,0.1); }
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      color: #5a7d5e;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll::after {
+      content: '↓';
+      display: block;
+      text-align: center;
+      margin-top: 0.3rem;
+      font-size: 1.1rem;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 1.2rem;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      max-width: 640px;
+    }
+
+    /* ── INTRO ── */
+    #intro { background: var(--cream); }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .intro-img {
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+    .intro-img img { width: 100%; height: 100%; object-fit: cover; }
+    .intro-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+    .intro-text p { color: var(--muted); line-height: 1.75; margin-bottom: 1rem; font-size: 1rem; }
+    .fact-chip {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(45,106,79,0.1);
+      border: 1px solid rgba(45,106,79,0.2);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--green);
+      font-weight: 500;
+      margin: 0.3rem 0.2rem 0.3rem 0;
+    }
+
+    /* ── TYPES ── */
+    #types { background: var(--bg); }
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .type-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .type-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+    .type-card-header {
+      padding: 1.5rem 1.5rem 0;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .type-num {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .type-card-body { padding: 1rem 1.5rem 1.5rem; }
+    .type-card h3 { font-weight: 600; font-size: 1rem; color: var(--dark); margin-bottom: 0.4rem; }
+    .type-card .abbr { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.7rem; }
+    .type-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    .type-card .usages {
+      margin-top: 0.8rem;
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+    }
+    .tag {
+      background: var(--bg);
+      color: var(--green);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* ── VAISSELLE ── */
+    #vaisselle { background: var(--dark); }
+    #vaisselle .section-label { color: var(--mint); }
+    #vaisselle .section-title { color: #fff; }
+    #vaisselle .section-desc { color: #9dbfa4; }
+    .vaisselle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .vaisselle-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .vaisselle-card:hover { border-color: var(--mint); transform: translateY(-4px); }
+    .vaisselle-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .vaisselle-card-body { padding: 1.2rem 1.4rem 1.4rem; }
+    .vaisselle-card h3 { color: #fff; font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .vaisselle-card p { color: #9dbfa4; font-size: 0.88rem; line-height: 1.6; }
+    .vaisselle-card .v-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+    .avantages {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .avantage-row {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+    .avantage-row .icon { font-size: 1.5rem; flex-shrink: 0; }
+    .avantage-row h4 { color: #e0f0e5; font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .avantage-row p { color: #7aab8a; font-size: 0.85rem; line-height: 1.55; }
+
+    /* ── PHOTO SECTION ── */
+    #galerie { background: var(--cream); }
+    .galerie-masonry {
+      columns: 3;
+      column-gap: 1.2rem;
+      margin-top: 3rem;
+    }
+    .galerie-item {
+      break-inside: avoid;
+      margin-bottom: 1.2rem;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    .galerie-item img { width: 100%; display: block; transition: transform 0.35s; }
+    .galerie-item:hover img { transform: scale(1.04); }
+
+    /* ── RECYCLAGE ── */
+    #recyclage { background: var(--bg); }
+    .recyclage-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .step {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      position: relative;
+    }
+    .step::after {
+      content: '→';
+      position: absolute;
+      right: -1.1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.4rem;
+      color: var(--mint);
+    }
+    .step:last-child::after { display: none; }
+    .step-num {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .step h3 { font-size: 0.95rem; font-weight: 600; color: var(--dark); margin-bottom: 0.5rem; }
+    .step p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    .recyclage-img {
+      margin-top: 3rem;
+      border-radius: 20px;
+      overflow: hidden;
+      max-height: 420px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+    .recyclage-img img { width: 100%; object-fit: cover; max-height: 420px; }
+
+    /* ── IMPACT ── */
+    #impact { background: #fff5f5; }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .impact-img {
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+    .impact-img img { width: 100%; height: 100%; object-fit: cover; }
+    .impact-stat {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .stat-bar {
+      width: 4px;
+      background: var(--red);
+      border-radius: 4px;
+      flex-shrink: 0;
+      align-self: stretch;
+    }
+    .impact-stat h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--red);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .impact-stat p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── QUIZ ── */
+    #quiz { background: var(--dark); text-align: center; }
+    #quiz .section-label { color: var(--mint); }
+    #quiz .section-title { color: #fff; }
+    .quiz-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(116,198,157,0.2);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 640px;
+      margin: 2.5rem auto 0;
+      text-align: left;
+    }
+    .quiz-q { color: #e0f0e5; font-size: 1.05rem; font-weight: 500; margin-bottom: 1.2rem; }
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-opt {
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 0.85rem 1.2rem;
+      color: #cde8d4;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .quiz-opt:hover { border-color: var(--mint); background: rgba(116,198,157,0.1); }
+    .quiz-opt.correct { background: rgba(45,106,79,0.4); border-color: var(--mint); color: #fff; }
+    .quiz-opt.wrong { background: rgba(193,57,43,0.3); border-color: #c1392b; color: #fff; }
+    .quiz-feedback { margin-top: 1rem; font-size: 0.95rem; min-height: 1.5rem; color: var(--mint); }
+    .quiz-nav { margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .quiz-progress { color: #5a7d5e; font-size: 0.85rem; }
+    .quiz-btn {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.6rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .quiz-btn:hover { background: var(--mint); color: var(--dark); }
+
+    /* ── GLOSSAIRE ── */
+    #glossaire { background: var(--cream); }
+    .glossaire-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+    .glossaire-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.3rem;
+      border-left: 4px solid var(--mint);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .glossaire-item h4 { font-size: 0.95rem; font-weight: 600; color: var(--dark); margin-bottom: 0.4rem; }
+    .glossaire-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f1e10;
+      color: #5a7d5e;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    footer .foot-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--mint);
+      margin-bottom: 0.8rem;
+    }
+    footer p { font-size: 0.85rem; line-height: 1.7; }
+    footer a { color: var(--mint); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .intro-grid, .impact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .vaisselle-grid { grid-template-columns: 1fr; }
+      .recyclage-steps { grid-template-columns: 1fr 1fr; }
+      .step::after { display: none; }
+      .avantages { grid-template-columns: 1fr; }
+      .galerie-masonry { columns: 2; }
+      nav { padding: 0 1.2rem; }
+      .nav-links { gap: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .recyclage-steps { grid-template-columns: 1fr; }
+      .galerie-masonry { columns: 1; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🌿 PlastiqueÉdu</div>
+  <ul class="nav-links">
+    <li><a href="#intro">Introduction</a></li>
+    <li><a href="#types">Types</a></li>
+    <li><a href="#vaisselle">Vaisselle</a></li>
+    <li><a href="#recyclage">Recyclage</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#glossaire">Glossaire</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Site Éducatif • Apprendre Gratuitement</div>
+  <h1>Le Monde du<br/><span>Plastique</span></h1>
+  <p class="hero-sub">Découvrez tout sur le plastique : ses types, la vaisselle en plastique, son recyclage et son impact sur notre planète.</p>
+  <div class="hero-cta">
+    <a href="#intro" class="btn-primary">Commencer à Apprendre</a>
+    <a href="#quiz" class="btn-outline">Faire le Quiz</a>
+  </div>
+  <div class="hero-scroll">Défiler</div>
+</section>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="container">
+    <div class="section-label">Introduction</div>
+    <h2 class="section-title">Qu'est-ce que le Plastique ?</h2>
+    <p class="section-desc">Le plastique est un matériau synthétique composé de polymères. Il est fabriqué principalement à partir du pétrole et du gaz naturel.</p>
+    <div class="intro-grid">
+      <div class="intro-img">
+        <img src="https://images.unsplash.com/photo-1605600659908-0ef719419d41?w=700&auto=format&fit=crop" alt="Plastique coloré"/>
+      </div>
+      <div class="intro-text">
+        <h3>Un matériau omniprésent dans notre vie</h3>
+        <p>Le plastique est présent partout dans notre quotidien : emballages alimentaires, jouets, équipements médicaux, vaisselle, électronique… Il est apprécié pour sa légèreté, sa résistance et son faible coût de fabrication.</p>
+        <p>Il existe plusieurs familles de plastiques, chacune ayant des propriétés différentes selon son usage. Comprendre ces différences est essentiel pour mieux recycler et réduire notre impact environnemental.</p>
+        <p>Le plastique a été inventé au XIX<sup>e</sup> siècle et sa production mondiale a explosé au XX<sup>e</sup> siècle. Aujourd'hui, on produit plus de <strong>400 millions de tonnes</strong> de plastique par an dans le monde.</p>
+        <div style="margin-top:1rem;">
+          <span class="fact-chip">🏭 Inventé en 1907</span>
+          <span class="fact-chip">⚖️ Léger &amp; résistant</span>
+          <span class="fact-chip">🔬 Composé de polymères</span>
+          <span class="fact-chip">♻️ Partiellement recyclable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section id="types">
+  <div class="container">
+    <div class="section-label">Catégories</div>
+    <h2 class="section-title">Les 7 Types de Plastique</h2>
+    <p class="section-desc">Chaque plastique porte un numéro (1 à 7) que l'on retrouve sur les emballages. Ce système international aide au tri et au recyclage.</p>
+    <div class="types-grid">
+
+      <div class="type-card">
+        <div class="type-card-header">
+          <div class="type-num" style="background:#2196F3;">1</div>
+          <div>
+            <h3>PET — Polyéthylène téréphtalate</h3>
+            <p class="abbr">Polyethylene Terephthalate</p>
+          </div>
+        </div>
+        <div class="type-card-body">
+          <p>Léger, transparent, très recyclé. Il peut absorber des bactéries après usage répété, donc à usage unique recommandé.</p>
+          <div class="usages">
+            <span class="tag">Bouteilles d'eau</span>
+            <span class="tag">Emballages alimentaires</span>
+            <span class="tag">Fibres textiles</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="type-card">
+        <div class="type-card-header">
+          <div class="type-num" style="background:#4CAF50;">2</div>
+          <div>
+            <h3>PEHD — Polyéthylène haute densité</h3>
+            <p class="abbr">High-Density Polyethylene</p>
+          </div>
+        </div>
+        <div class="type-card-body">
+          <p>Rigide, résistant aux chocs et aux produits chimiques. L'un des plastiques les plus sûrs et les plus recyclés au monde.</p>
+          <div class="usages">
+            <span class="tag">Bidons de lait</span>
+            <span class="tag">Flacons de shampoing</span>
+            <span class="tag">Tuyaux</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="type-card">
+        <div class="type-card-header">
+          <div class="type-num" style="background:#FF9800;">3</div>
+          <div>
+            <h3>PVC — Polychlorure de vinyle</h3>
+            <p class="abbr">Polyvinyl Chloride</p>
+          </div>
+        </div>
+        <div class="type-card-body">
+          <p>Très polyvalent mais difficile à recycler. Contient parfois des additifs nocifs. Peu utilisé dans les emballages alimentaires.</p>
+          <div class="usages">
+            <span class="tag">Tuyaux de plomberie</span>
+            <span class="tag">Revêtements de sol</span>
+            <span class="tag">Fenêtres</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="type-card">
+        <div class="type-card-header">
+          <div class="type-num" style="background:#9C27B0;">4</div>
+          <div>
+            <h3>PEBD — Polyéthylène basse densité</h3>
+            <p class="abbr">Low-Density Polyethylene</p>
+          </div>
+        </div>
+        <div class="type-card-body">
+          <p>Souple et flexible. Utilisé pour les films et sacs. Moins bien recyclé que le PEHD mais encore présent dans les centres de tri.</p>
+          <div class="usages">
+            <span class="tag">Sacs plastiques</span>
+            <span class="tag">Films alimentaires</span>
+            <span class="tag">Sachets de congélation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="type-card">
+        <div class="type-card-header">
+          <div class="type-num" style="background:#F44336;">5</div>
+          <div>
+            <h3>PP — Polypropylène</h3>
+            <p class="abbr">Polypropylene</p>
+          </div>
+        </div>
+        <div class="type-card-body">
+          <p>Résistant à la chaleur, sans bisphénol A. Très utilisé dans la vaisselle et les récipients alimentaires. Généralement sans danger.</p>
+          <div class="usages">
+            <span class="tag">Vaisselle plastique</span>
+            <span class="tag">Boîtes Tupperware</span>
+            <span class="tag">Gobelets réutilisables</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="type-card">
+        <div class="type-card-header">
+          <div class="type-num" style="background:#607D8B;">6</div>
+          <div>
+            <h3>PS — Polystyrène</h3>
+            <p class="abbr">Polystyrene</p>
+          </div>
+        </div>
+        <div class="type-card-body">
+          <p>Léger mais fragile. Peu recyclé. Peut libérer du styrène (substance cancérigène potentielle) au contact de la chaleur.</p>
+          <div class="usages">
+            <span class="tag">Gobelets jetables</span>
+            <span class="tag">Barquettes alimentaires</span>
+            <span class="tag">Couverts jetables</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="type-card">
+        <div class="type-card-header">
+          <div class="type-num" style="background:#795548;">7</div>
+          <div>
+            <h3>Autres plastiques</h3>
+            <p class="abbr">Divers — PC, ABS, PLA…</p>
+          </div>
+        </div>
+        <div class="type-card-body">
+          <p>Catégorie regroupant tous les autres plastiques, dont le polycarbonate (PC) contenant parfois du bisphénol A. Très difficile à recycler.</p>
+          <div class="usages">
+            <span class="tag">Lunettes</span>
+            <span class="tag">CD / DVD</span>
+            <span class="tag">Pièces automobiles</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VAISSELLE -->
+<section id="vaisselle">
+  <div class="container">
+    <div class="section-label">Focus Produit</div>
+    <h2 class="section-title">La Vaisselle en Plastique</h2>
+    <p class="section-desc">La vaisselle en plastique est omniprésente dans les pique-niques, campings et usage familial. Mais comment bien la choisir et l'utiliser ?</p>
+
+    <div class="vaisselle-grid">
+      <div class="vaisselle-card">
+        <img src="https://images.unsplash.com/photo-1584346133934-a3afd2a33c4c?w=500&auto=format&fit=crop" alt="Assiettes colorées"/>
+        <div class="vaisselle-card-body">
+          <div class="v-icon">🍽️</div>
+          <h3>Les Assiettes en Plastique</h3>
+          <p>Fabriquées en PP (type 5), elles sont résistantes aux chocs. Disponibles en versions jetables ou réutilisables. Les réutilisables sont plus écologiques et économiques sur le long terme.</p>
+        </div>
+      </div>
+      <div class="vaisselle-card">
+        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&auto=format&fit=crop" alt="Gobelets plastique"/>
+        <div class="vaisselle-card-body">
+          <div class="v-icon">🥤</div>
+          <h3>Les Gobelets et Verres</h3>
+          <p>Les gobelets transparents sont souvent en PS ou PET. Les réutilisables sont en PP ou Tritan (sans BPA). Évitez de verser des boissons chaudes dans du polystyrène.</p>
+        </div>
+      </div>
+      <div class="vaisselle-card">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&auto=format&fit=crop" alt="Boîtes de conservation"/>
+        <div class="vaisselle-card-body">
+          <div class="v-icon">📦</div>
+          <h3>Les Boîtes de Conservation</h3>
+          <p>Idéales pour conserver les aliments au réfrigérateur. Vérifiez toujours le symbole « micro-ondes » avant de chauffer. Le PP tolère bien les températures alimentaires.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="avantages">
+      <div class="avantage-row">
+        <div class="icon">✅</div>
+        <div>
+          <h4>Léger et pratique</h4>
+          <p>Idéal pour les déplacements, pique-niques et repas en extérieur. Ne casse pas comme le verre ou la céramique.</p>
+        </div>
+      </div>
+      <div class="avantage-row">
+        <div class="icon">💰</div>
+        <div>
+          <h4>Économique</h4>
+          <p>La vaisselle plastique réutilisable est bien moins coûteuse que la céramique ou le verre à long terme.</p>
+        </div>
+      </div>
+      <div class="avantage-row">
+        <div class="icon">⚠️</div>
+        <div>
+          <h4>Attention à la chaleur</h4>
+          <p>Certains plastiques libèrent des substances chimiques sous haute température. Vérifiez toujours la compatibilité micro-ondes / lave-vaisselle.</p>
+        </div>
+      </div>
+      <div class="avantage-row">
+        <div class="icon">🔍</div>
+        <div>
+          <h4>Choisir sans BPA</h4>
+          <p>Le bisphénol A (BPA) est un perturbateur endocrinien. Cherchez la mention « Sans BPA » sur votre vaisselle, surtout pour les enfants.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="container">
+    <div class="section-label">Galerie Photos</div>
+    <h2 class="section-title">Le Plastique en Images</h2>
+    <p class="section-desc">Une sélection de photos pour mieux visualiser les différentes formes du plastique dans notre quotidien.</p>
+    <div class="galerie-masonry">
+      <div class="galerie-item">
+        <img src="https://images.unsplash.com/photo-1578269174936-2709b6aeb913?w=500&auto=format&fit=crop" alt="Plastique coloré"/>
+      </div>
+      <div class="galerie-item">
+        <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=500&auto=format&fit=crop" alt="Recyclage plastique"/>
+      </div>
+      <div class="galerie-item">
+        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=500&auto=format&fit=crop" alt="Pollution plastique"/>
+      </div>
+      <div class="galerie-item">
+        <img src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?w=500&auto=format&fit=crop" alt="Vaisselle plastique colorée"/>
+      </div>
+      <div class="galerie-item">
+        <img src="https://images.unsplash.com/photo-1570283626316-2d5c72de6cac?w=500&auto=format&fit=crop" alt="Bouteilles plastique"/>
+      </div>
+      <div class="galerie-item">
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&auto=format&fit=crop" alt="Environnement plastique"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECYCLAGE -->
+<section id="recyclage">
+  <div class="container">
+    <div class="section-label">Processus</div>
+    <h2 class="section-title">Comment Recycler le Plastique ?</h2>
+    <p class="section-desc">Le recyclage du plastique suit plusieurs étapes clés. Comprendre ce processus aide à mieux trier et à réduire nos déchets.</p>
+    <div class="recyclage-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Collecte &amp; Tri</h3>
+        <p>Les plastiques sont collectés séparément et triés par type selon les codes de recyclage (1 à 7).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Nettoyage</h3>
+        <p>Les plastiques sont lavés pour enlever les résidus alimentaires, étiquettes et contaminants.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Broyage &amp; Fusion</h3>
+        <p>Les plastiques sont broyés en petits morceaux, puis fondus pour être transformés en granulés.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Fabrication</h3>
+        <p>Les granulés sont utilisés pour fabriquer de nouveaux produits : vêtements, mobilier urbain, emballages…</p>
+      </div>
+    </div>
+    <div class="recyclage-img">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1100&auto=format&fit=crop" alt="Recyclage industriel du plastique"/>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="container">
+    <div class="section-label">Environnement</div>
+    <h2 class="section-title">L'Impact sur la Planète</h2>
+    <p class="section-desc">La pollution plastique est l'une des crises environnementales majeures de notre époque. Voici quelques chiffres qui font réfléchir.</p>
+    <div class="impact-grid">
+      <div class="impact-img">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&auto=format&fit=crop" alt="Pollution océanique"/>
+      </div>
+      <div>
+        <div class="impact-stat">
+          <div class="stat-bar"></div>
+          <div>
+            <h3>8 M tonnes</h3>
+            <p>De plastique se déversent dans les océans chaque année, menaçant la faune marine et l'écosystème aquatique.</p>
+          </div>
+        </div>
+        <div class="impact-stat">
+          <div class="stat-bar"></div>
+          <div>
+            <h3>450 ans</h3>
+            <p>C'est le temps qu'il faut à une bouteille en plastique pour se décomposer dans la nature. Une durée de vie bien trop longue.</p>
+          </div>
+        </div>
+        <div class="impact-stat">
+          <div class="stat-bar"></div>
+          <div>
+            <h3>9 %</h3>
+            <p>Seulement 9 % de tout le plastique jamais produit a été recyclé. Le reste est enfoui, brûlé ou retrouvé dans la nature.</p>
+          </div>
+        </div>
+        <div class="impact-stat">
+          <div class="stat-bar"></div>
+          <div>
+            <h3>5 milliards</h3>
+            <p>De sacs plastiques à usage unique sont utilisés chaque année en France. La majorité finit en décharge ou dans la nature.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="container">
+    <div class="section-label">Testez-vous</div>
+    <h2 class="section-title">Quiz sur le Plastique</h2>
+
+    <div class="quiz-box">
+      <div class="quiz-q" id="quiz-question">Chargement…</div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <div class="quiz-nav">
+        <span class="quiz-progress" id="quiz-progress"></span>
+        <button class="quiz-btn" id="quiz-next" style="display:none" onclick="nextQuestion()">Question suivante →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSAIRE -->
+<section id="glossaire">
+  <div class="container">
+    <div class="section-label">Vocabulaire</div>
+    <h2 class="section-title">Glossaire du Plastique</h2>
+    <p class="section-desc">Les termes essentiels pour comprendre le monde du plastique.</p>
+    <div class="glossaire-grid">
+      <div class="glossaire-item">
+        <h4>Polymère</h4>
+        <p>Grande molécule formée par la répétition d'unités de base appelées monomères. Tous les plastiques sont des polymères.</p>
+      </div>
+      <div class="glossaire-item">
+        <h4>Bisphénol A (BPA)</h4>
+        <p>Composé chimique utilisé dans certains plastiques. Classé comme perturbateur endocrinien, il est interdit dans les biberons depuis 2013.</p>
+      </div>
+      <div class="glossaire-item">
+        <h4>Plastique thermodurcissable</h4>
+        <p>Plastique qui durcit définitivement lors de sa fabrication et ne peut pas être refondu ni recyclé facilement.</p>
+      </div>
+      <div class="glossaire-item">
+        <h4>Plastique thermoplastique</h4>
+        <p>Plastique qui peut être refondu et remoulé plusieurs fois. C'est la catégorie la plus recyclable (PET, PP, PEHD…).</p>
+      </div>
+      <div class="glossaire-item">
+        <h4>Microplastiques</h4>
+        <p>Minuscules fragments de plastique de moins de 5 mm. Ils contaminent les océans, l'air et même notre alimentation.</p>
+      </div>
+      <div class="glossaire-item">
+        <h4>Bioplastique</h4>
+        <p>Plastique fabriqué à partir de sources biologiques (amidon, canne à sucre). Certains sont biodégradables, d'autres non.</p>
+      </div>
+      <div class="glossaire-item">
+        <h4>Code de recyclage</h4>
+        <p>Numéro (1 à 7) inscrit dans un triangle de flèches sur les emballages plastiques pour identifier le type de plastique.</p>
+      </div>
+      <div class="glossaire-item">
+        <h4>Thermoplastique élastomère</h4>
+        <p>Matériau combinant les propriétés du caoutchouc et du plastique. Utilisé dans les semelles de chaussures et joints.</p>
+      </div>
+      <div class="glossaire-item">
+        <h4>Polypropylène (PP)</h4>
+        <p>Plastique de type 5, très utilisé dans la vaisselle. Résistant à la chaleur, sans BPA, généralement adapté au lave-vaisselle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">🌿 PlastiqueÉdu</div>
+  <p>Un site éducatif pour apprendre sur le plastique, la vaisselle et le recyclage.<br/>
+  Fait avec 💚 pour la sensibilisation environnementale.</p>
+  <p style="margin-top:1rem; font-size:0.78rem;">
+    Photos : <a href="https://unsplash.com" target="_blank">Unsplash</a> • Contenu éducatif • Aucune vente
+  </p>
+</footer>
+
+<script>
+  const questions = [
+    {
+      q: "Quel numéro de recyclage correspond au polypropylène (PP), utilisé dans la vaisselle ?",
+      opts: ["1 — PET", "3 — PVC", "5 — PP", "7 — Autres"],
+      correct: 2,
+      exp: "✅ Exact ! Le PP (type 5) est le plastique le plus courant dans la vaisselle réutilisable. Il résiste à la chaleur et est sans BPA."
+    },
+    {
+      q: "Combien de temps met une bouteille en plastique à se décomposer dans la nature ?",
+      opts: ["10 ans", "50 ans", "150 ans", "450 ans"],
+      correct: 3,
+      exp: "✅ Bravo ! Une bouteille PET met environ 450 ans à se décomposer. Voilà pourquoi le recyclage est essentiel !"
+    },
+    {
+      q: "Quel est le terme pour désigner de minuscules fragments de plastique de moins de 5 mm ?",
+      opts: ["Nanoplastiques", "Microplastiques", "Mégaplastiques", "Bioplastiques"],
+      correct: 1,
+      exp: "✅ Correct ! Les microplastiques contaminent les océans, l'air et notre alimentation. Ils sont dangereux pour les écosystèmes."
+    },
+    {
+      q: "Quel pourcentage du plastique jamais produit a été effectivement recyclé ?",
+      opts: ["9 %", "25 %", "50 %", "75 %"],
+      correct: 0,
+      exp: "✅ Exact ! Seulement 9 % du plastique mondial a été recyclé. Les 91 % restants sont enfouis, brûlés ou abandonnés."
+    },
+    {
+      q: "Que signifie l'abréviation BPA dans le contexte des plastiques ?",
+      opts: ["Bouteille Plastique Alimentaire", "Bisphénol A", "Base Polymère Active", "Biodégradation Partielle Accélérée"],
+      correct: 1,
+      exp: "✅ Bien joué ! Le Bisphénol A est un perturbateur endocrinien interdit dans les biberons. Cherchez la mention 'Sans BPA'."
+    }
+  ];
+
+  let current = 0;
+  let answered = false;
+
+  function loadQuestion() {
+    answered = false;
+    const q = questions[current];
+    document.getElementById('quiz-question').textContent = q.q;
+    document.getElementById('quiz-feedback').textContent = '';
+    document.getElementById('quiz-next').style.display = 'none';
+    document.getElementById('quiz-progress').textContent = `Question ${current + 1} / ${questions.length}`;
+    const opts = document.getElementById('quiz-options');
+    opts.innerHTML = '';
+    q.opts.forEach((o, i) => {
+      const btn = document.createElement('div');
+      btn.className = 'quiz-opt';
+      btn.textContent = o;
+      btn.onclick = () => answer(i, btn);
+      opts.appendChild(btn);
+    });
+  }
+
+  function answer(idx, btn) {
+    if (answered) return;
+    answered = true;
+    const q = questions[current];
+    const allOpts = document.querySelectorAll('.quiz-opt');
+    allOpts.forEach((el, i) => {
+      if (i === q.correct) el.classList.add('correct');
+      else if (i === idx && idx !== q.correct) el.classList.add('wrong');
+    });
+    document.getElementById('quiz-feedback').textContent = idx === q.correct
+      ? q.exp
+      : `❌ Pas tout à fait. ${q.exp}`;
+    document.getElementById('quiz-next').style.display = current < questions.length - 1 ? 'block' : 'none';
+    if (current === questions.length - 1) {
+      document.getElementById('quiz-progress').textContent = '🎉 Quiz terminé ! Bravo pour votre curiosité !';
+    }
+  }
+
+  function nextQuestion() {
+    current++;
+    if (current < questions.length) loadQuestion();
+  }
+
+  loadQuestion();
+</script>
+</body>
+</html>
